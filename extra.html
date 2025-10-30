@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Holes & Wormholes - Module 3</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cdn-icons-png.flaticon.com/512/3212/3212608.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://cdn-icons-png.flaticon.com/512/3212/3212608.png">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(30, 10, 60, 0.7) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(10, 30, 70, 0.7) 0%, transparent 50%),
+                linear-gradient(to bottom, #0a0a1a, #0f0f2a, #0a0a1a);
+            background-size: cover;
+            background-attachment: fixed;
+            color: #e0e0ff;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated stars in background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                url('background.jpg');
+           
+
+            z-index: -1;
+            opacity: 0.3;
+           
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            100% { opacity: 0.5; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(100, 100, 255, 0.3);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #8a2be2, #4169e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #8a2be2, #4169e1, transparent);
+            opacity: 0.7;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0ff;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Home Button */
+        .home-btn {
+            position: absolute;
+            top: 30px;
+            right: 0;
+            background: rgba(65, 105, 225, 0.3);
+            border: 1px solid #4169e1;
+            color: #c0c0ff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 10px rgba(65, 105, 225, 0.3);
+        }
+
+        .home-btn:hover {
+            background: rgba(65, 105, 225, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(65, 105, 225, 0.4);
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: rgba(30, 30, 70, 0.7);
+            border: 1px solid #4169e1;
+            color: #c0c0ff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+
+        .tab-btn:hover {
+            background: rgba(65, 105, 225, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(65, 105, 225, 0.4);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(to right, #8a2be2, #4169e1);
+            color: white;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: rgba(15, 15, 35, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, #8a2be2, #4169e1);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .content-section.active::before {
+            transform: scaleX(1);
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #8a2be2;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 20px 0 15px;
+            color: #a0a0ff;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        li::before {
+            content: '•';
+            color: #8a2be2;
+            position: absolute;
+            left: -15px;
+        }
+
+        /* Interactive Elements */
+        .interactive-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .visualization {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(10, 10, 30, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visualization::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(138, 43, 226, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .visualization:hover::before {
+            opacity: 1;
+        }
+
+        .visualization:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(65, 105, 225, 0.3);
+        }
+
+        .visual-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #a0a0ff;
+        }
+
+        /* Image Styles */
+        .phenomenon-image {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin: 15px 0;
+            border: 2px solid rgba(100, 100, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .phenomenon-image:hover {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            font-style: italic;
+            color: #a0a0ff;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        /* Black Hole Animation */
+        .black-hole {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, #000000 0%, #1a0033 30%, #330066 70%, #000000 100%);
+            position: relative;
+            margin: 20px auto;
+            box-shadow: 0 0 30px #8a2be2, inset 0 0 20px #000000;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+
+        .black-hole:hover {
+            box-shadow: 0 0 40px #8a2be2, 0 0 60px #4169e1, inset 0 0 20px #000000;
+            transform: scale(1.05);
+        }
+
+        .black-hole.active {
+            animation: blackHoleSpin 3s infinite linear;
+        }
+
+        @keyframes blackHoleSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .accretion-disk {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            opacity: 0.7;
+            z-index: -1;
+            transition: all 0.5s ease;
+        }
+
+        .black-hole:hover .accretion-disk {
+            animation: diskSpin 2s infinite linear;
+        }
+
+        @keyframes diskSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Wormhole Animation */
+        .wormhole {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            margin: 20px auto;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+
+        .wormhole-tunnel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #8a2be2, #4169e1, #00ffff, #4169e1, #8a2be2);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px #8a2be2;
+        }
+
+        .wormhole:hover .wormhole-tunnel {
+            animation: tunnelSpin 3s infinite linear;
+        }
+
+        @keyframes tunnelSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .wormhole-end {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 60%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #00ffff, #000000);
+            box-shadow: 0 0 15px #00ffff;
+        }
+
+        /* Supernova Animation */
+        .supernova {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ff9900, #ff3300);
+            position: relative;
+            margin: 20px auto;
+            cursor: pointer;
+            box-shadow: 0 0 30px #ff6600;
+            transition: all 0.5s ease;
+        }
+
+        .supernova-explosion {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, transparent 30%, #ffcc00 70%, #ff6600 100%);
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .supernova.active .supernova-explosion {
+            animation: supernovaExplode 2s forwards;
+        }
+
+        @keyframes supernovaExplode {
+            0% { opacity: 0.8; transform: scale(0); }
+            50% { opacity: 1; transform: scale(2); }
+            100% { opacity: 0; transform: scale(4); }
+        }
+
+        /* Gravitational Waves */
+        .gravitational-waves {
+            width: 300px;
+            height: 150px;
+            position: relative;
+            margin: 20px auto;
+            cursor: pointer;
+        }
+
+        .wave {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid #4169e1;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .gravitational-waves.active .wave:nth-child(1) {
+            animation: wavePulse 3s infinite;
+        }
+
+        .gravitational-waves.active .wave:nth-child(2) {
+            animation: wavePulse 3s infinite 0.5s;
+        }
+
+        .gravitational-waves.active .wave:nth-child(3) {
+            animation: wavePulse 3s infinite 1s;
+        }
+
+        @keyframes wavePulse {
+            0% { width: 20px; height: 20px; opacity: 0.8; }
+            100% { width: 300px; height: 150px; opacity: 0; }
+        }
+
+        /* Time Dilation */
+        .time-dilation {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .clock {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(30, 30, 70, 0.8);
+            border: 2px solid #4169e1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            box-shadow: 0 0 10px rgba(65, 105, 225, 0.3);
+        }
+
+        .clock-hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            background: #a0a0ff;
+            width: 2px;
+        }
+
+        .clock.earth .clock-hand {
+            height: 30px;
+            animation: clockTick 1s infinite linear;
+        }
+
+        .clock.black-hole .clock-hand {
+            height: 30px;
+            animation: clockTick 3s infinite linear;
+        }
+
+        @keyframes clockTick {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        /* Scale Comparison */
+        .scale-comparison {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+            width: 100%;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .scale-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 300px;
+        }
+
+        .scale-label {
+            min-width: 180px;
+            text-align: right;
+        }
+
+        .scale-bar-container {
+            flex-grow: 1;
+            max-width: 400px;
+            height: 20px;
+            background: rgba(30, 30, 70, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .scale-bar {
+            height: 100%;
+            background: linear-gradient(to right, #8a2be2, #4169e1);
+            border-radius: 10px;
+            transition: width 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scale-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Spaghettification Visualization */
+        .spaghetti-demo {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .spaghetti-image {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(45deg, #1a0033, #330066, #1a0033);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #8a2be2;
+        }
+
+        .spaghetti-object {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #a0a0ff, #7070ff);
+            border-radius: 50%;
+            position: relative;
+            transition: all 2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0a2a;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .spaghetti-object.stretched {
+            width: 150px;
+            height: 15px;
+            border-radius: 10px;
+        }
+
+        /* Fact Cards */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .fact-card {
+            background: rgba(30, 30, 70, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: none; /* Initially hidden */
+            animation: cardAppear 0.5s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #8a2be2, #4169e1);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .fact-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(20px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .fact-card.visible {
+            display: block;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-color: #4169e1;
+        }
+
+        .fact-card h3 {
+            color: #8a2be2;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: rgba(30, 30, 70, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .quiz-question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(100, 100, 255, 0.2);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .quiz-option {
+            padding: 12px 15px;
+            background: rgba(40, 40, 80, 0.7);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .quiz-option:hover::before {
+            left: 100%;
+        }
+
+        .quiz-option:hover {
+            background: rgba(65, 105, 225, 0.3);
+        }
+
+        .quiz-option.selected {
+            border-color: #4169e1;
+            background: rgba(65, 105, 225, 0.2);
+        }
+
+        .quiz-option.correct {
+            background: rgba(0, 200, 0, 0.3);
+            border: 1px solid #00ff00;
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(200, 0, 0, 0.3);
+            border: 1px solid #ff0000;
+        }
+
+        .quiz-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Simulation Area */
+        .simulation-area {
+            width: 100%;
+            height: 300px;
+            background: rgba(10, 10, 30, 0.8);
+            border-radius: 10px;
+            position: relative;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+        }
+
+        .sim-object {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #a0a0ff;
+            cursor: pointer;
+            transition: all 3s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: #0a0a2a;
+            font-weight: bold;
+            z-index: 10;
+            box-shadow: 0 0 5px rgba(160, 160, 255, 0.5);
+        }
+
+        .simulation-black-hole {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, #000000 0%, #1a0033 30%, #330066 70%, #000000 100%);
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 30px #8a2be2, inset 0 0 20px #000000;
+            z-index: 5;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: rgba(65, 105, 225, 0.3);
+            border: 1px solid #4169e1;
+            color: #c0c0ff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .control-btn:hover::before {
+            left: 100%;
+        }
+
+        .control-btn:hover {
+            background: rgba(65, 105, 225, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(65, 105, 225, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .interactive-container {
+                flex-direction: column;
+            }
+            
+            .visualization {
+                min-width: 100%;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .time-dilation {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .scale-item {
+                min-width: 250px;
+            }
+            
+            .home-btn {
+                position: relative;
+                top: 0;
+                margin: 10px auto;
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Black Holes & Wormholes</h1>
+            <p class="subtitle">Explore the mysteries of spacetime, gravitational singularities, and cosmic shortcuts</p>
+            <a href="index.html" class="home-btn">HOME</a>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="what-is">What is a Black Hole?</button>
+            <button class="tab-btn" data-tab="supernovae">Supernovae</button>
+            <button class="tab-btn" data-tab="event-horizon">Event Horizon</button>
+            <button class="tab-btn" data-tab="gravitational-waves">Gravitational Waves</button>
+            <button class="tab-btn" data-tab="inside">Inside a Black Hole</button>
+            <button class="tab-btn" data-tab="wormholes">Wormholes</button>
+            <button class="tab-btn" data-tab="white-holes">White Holes</button>
+            <button class="tab-btn" data-tab="time-dilation">Time Dilation</button>
+            <button class="tab-btn" data-tab="scale">Cosmic Scale</button>
+            <button class="tab-btn" data-tab="scifi">Sci-Fi Connections</button>
+            <button class="tab-btn" data-tab="quiz">Interactive Quiz</button>
+            <button class="tab-btn" data-tab="facts">Fun Facts</button>
+        </div>
+
+        <!-- What is a Black Hole Section -->
+        <section id="what-is" class="content-section active">
+            <h2>What is a Black Hole?</h2>
+            <p>A black hole is a region of spacetime where gravity is so strong that nothing—no particles or even electromagnetic radiation such as light—can escape from it. The theory of general relativity predicts that a sufficiently compact mass can deform spacetime to form a black hole.</p>
+            
+            <div class="interactive-container">
+                <div class="visualization">
+                    <h3 class="visual-title">Black Hole Visualization</h3>
+                    <div class="black-hole" id="blackHole">
+                        <div class="accretion-disk"></div>
+                    </div>
+                    <p>Click or hover to see effects</p>
+                    
+                    <img src="https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA16695.jpg" alt="Artist's depiction of a black hole" class="phenomenon-image">
+                    <p class="image-caption">Artist's depiction of a black hole with accretion disk</p>
+                </div>
+                
+                <div class="info">
+                    <h3>Key Characteristics</h3>
+                    <ul>
+                        <li><strong>Event Horizon:</strong> The boundary beyond which nothing can escape</li>
+                        <li><strong>Singularity:</strong> The infinitely dense core at the center</li>
+                        <li><strong>Accretion Disk:</strong> Superheated matter spiraling into the black hole</li>
+                        <li><strong>Gravitational Lens:</strong> Light bending around the black hole</li>
+                    </ul>
+                    
+                    <div class="controls">
+                        <button class="control-btn" id="toggleSpin">Toggle Spin</button>
+                        <button class="control-btn" id="resetBlackHole">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Supernovae Section -->
+        <section id="supernovae" class="content-section">
+            <h2>Supernovae: Stellar Explosions</h2>
+            <p>Supernovae are powerful explosions that mark the death of massive stars. These cosmic events can outshine entire galaxies and are responsible for creating many of the elements found in the universe, including those necessary for life.</p>
+            
+            <div class="interactive-container">
+                <div class="visualization">
+                    <h3 class="visual-title">Supernova Simulation</h3>
+                    <div class="supernova" id="supernova">
+                        <div class="supernova-explosion"></div>
+                    </div>
+                    <p>Click to trigger supernova explosion</p>
+                    
+                    <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Supernova remnant" class="phenomenon-image">
+                    <p class="image-caption">Crab Nebula - remnant of a supernova observed in 1054 AD</p>
+                </div>
+                
+                <div class="info">
+                    <h3>Types of Supernovae</h3>
+                    <ul>
+                        <li><strong>Type Ia:</strong> Occurs in binary systems when a white dwarf accumulates too much mass</li>
+                        <li><strong>Type II:</strong> Results from the collapse of a massive star's core</li>
+                        <li><strong>Hypernova:</strong> Extremely energetic supernova that may produce gamma-ray bursts</li>
+                    </ul>
+                    
+                    <h3>Connection to Black Holes</h3>
+                    <p>When massive stars (at least 20-30 times the mass of our Sun) explode as supernovae, their cores can collapse to form black holes if the remaining mass is sufficient.</p>
+                    
+                    <div class="controls">
+                        <button class="control-btn" id="triggerSupernova">Trigger Supernova</button>
+                        <button class="control-btn" id="resetSupernova">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Horizon Section -->
+        <section id="event-horizon" class="content-section">
+            <h2>Event Horizon & Hawking Radiation</h2>
+            <p>The event horizon is the boundary around a black hole beyond which nothing can escape. Stephen Hawking theorized that black holes aren't completely black but emit radiation due to quantum effects near the event horizon.</p>
+            
+            <div class="interactive-container">
+                <div class="visualization">
+                    <h3 class="visual-title">Hawking Radiation</h3>
+                    <div class="hawking-radiation" id="hawkingRadiation">
+                        <div class="black-hole" style="width: 150px; height: 150px;">
+                            <div class="accretion-disk"></div>
+                        </div>
+                        <div class="particles"></div>
+                    </div>
+                    <p>Virtual particle pairs form near the event horizon</p>
+                    
+                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Event Horizon Telescope image" class="phenomenon-image">
+                    <p class="image-caption">First image of a black hole's event horizon by the Event Horizon Telescope</p>
+                </div>
+                
+                <div class="info">
+                    <h3>Hawking Radiation Process</h3>
+                    <ol>
+                        <li>Virtual particle pairs constantly form and annihilate throughout space</li>
+                        <li>Near the event horizon, one particle may fall in while the other escapes</li>
+                        <li>The escaped particle becomes real, carrying energy away from the black hole</li>
+                        <li>This causes the black hole to slowly lose mass and eventually evaporate</li>
+                    </ol>
+                    
+                    <h3>Black Hole Information Paradox</h3>
+                    <p>Hawking radiation creates a paradox: if black holes evaporate, what happens to the information about what fell into them? This remains one of the biggest unsolved problems in theoretical physics.</p>
+                    
+                    <div class="controls">
+                        <button class="control-btn" id="showHawking">Show Radiation</button>
+                        <button class="control-btn" id="resetHawking">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gravitational Waves Section -->
+        <section id="gravitational-waves" class="content-section">
+            <h2>Gravitational Waves</h2>
+            <p>Gravitational waves are ripples in the fabric of spacetime caused by some of the most violent and energetic processes in the Universe. They were first detected in 2015 by the LIGO observatory, confirming a key prediction of Einstein's general theory of relativity.</p>
+            
+            <div class="interactive-container">
+                <div class="visualization">
+                    <h3 class="visual-title">Gravitational Wave Simulation</h3>
+                    <div class="gravitational-waves" id="gravitationalWaves">
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="black-hole" style="width: 50px; height: 50px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+                        <div class="black-hole" style="width: 50px; height: 50px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+                    </div>
+                    <p>Click to simulate merging black holes</p>
+                    
+                    <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="LIGO observatory" class="phenomenon-image">
+                    <p class="image-caption">LIGO observatory used to detect gravitational waves</p>
+                </div>
+                
+                <div class="info">
+                    <h3>Sources of Gravitational Waves</h3>
+                    <ul>
+                        <li>Binary neutron star systems</li>
+                        <li>Black hole mergers</li>
+                        <li>Supernovae explosions</li>
+                        <li>Cosmic inflation in the early universe</li>
+                    </ul>
+                    
+                    <h3>Detection Methods</h3>
+                    <p>Gravitational waves are detected using extremely sensitive instruments like LIGO and Virgo, which use laser interferometry to measure tiny distortions in spacetime as waves pass through Earth.</p>
+                    
+                    <div class="controls">
+                        <button class="control-btn" id="triggerWaves">Generate Waves</button>
+                        <button class="control-btn" id="resetWaves">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inside a Black Hole Section -->
+        <section id="inside" class="content-section">
+            <h2>Inside a Black Hole</h2>
+            <p>The interior of a black hole is one of the greatest mysteries in physics. According to general relativity, at the center of a black hole lies a gravitational singularity, a region where the spacetime curvature becomes infinite.</p>
+            
+            <div class="interactive-container">
+                <div class="visualization">
+                    <h3 class="visual-title">Spaghettification Simulation</h3>
+                    <div class="spaghetti-demo" id="spaghettiDemo">
+                        <div class="spaghetti-image">
+                            <div class="spaghetti-object" id="stretchedObject">Object</div>
+                        </div>
+                    </div>
+                    <p>Click the button to simulate spaghettification</p>
+                    
+                    <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Spaghettification visualization" class="phenomenon-image">
+                    <p class="image-caption">Visualization of spaghettification near a black hole</p>
+                </div>
+                
+                <div class="info">
+                    <h3>What Happens Inside?</h3>
+                    <ul>
+                        <li><strong>Spaghettification:</strong> Extreme tidal forces stretch objects into long, thin shapes</li>
+                        <li><strong>Time Dilation:</strong> Time passes much slower near the event horizon</li>
+                        <li><strong>Information Paradox:</strong> What happens to information that falls into a black hole?</li>
+                        <li><strong>Hawking Radiation:</strong> Theoretical radiation that may cause black holes to evaporate</li>
+                    </ul>
+                    
+                    <div class="controls">
+                        <button class="control-btn" id="stretchObject">Stretch Object</button>
+                        <button class="control-btn" id="resetObject">Reset Object</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wormholes Section -->
+        <section id="wormholes" class="content-section">
+            <h2>Wormholes: Cosmic Shortcuts</h2>
+            <p>A wormhole is a hypothetical topological feature of spacetime that would be a shortcut through spacetime. Much like a tunnel with two ends, each in separate points in spacetime, wormholes are consistent with the general theory of relativity.</p>
+            
+            <div class="interactive-container">
+                <div class="visualization">
+                    <h3 class="visual-title">Wormhole Visualization</h3>
+                    <div class="wormhole" id="wormhole">
+                        <div class="wormhole-tunnel">
+                            <div class="wormhole-end"></div>
+                        </div>
+                    </div>
+                    <p>Hover to activate the wormhole</p>
+                    
+                    <img src="https://images.unsplash.com/photo-1505506874110-6a7a69069a08?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Wormhole concept art" class="phenomenon-image">
+                    <p class="image-caption">Artist's concept of a traversable wormhole</p>
+                </div>
+                
+                <div class="info">
+                    <h3>Types of Wormholes</h3>
+                    <ul>
+                        <li><strong>Einstein-Rosen Bridges:</strong> The original theoretical concept</li>
+                        <li><strong>Traversable Wormholes:</strong> Hypothetical wormholes that could be crossed</li>
+                        <li><strong>Quantum Wormholes:</strong> Microscopic wormholes at the quantum level</li>
+                        <li><strong>Interstellar Wormholes:</strong> Popular in science fiction for space travel</li>
+                    </ul>
+                    
+                    <div class="controls">
+                        <button class="control-btn" id="activateWormhole">Activate Wormhole</button>
+                        <button class="control-btn" id="resetWormhole">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- White Holes Section -->
+        <section id="white-holes" class="content-section">
+            <h2>White Holes: Theoretical Opposites</h2>
+            <p>White holes are hypothetical regions of spacetime that cannot be entered from the outside, although matter and light can escape from them. In this sense, they are the reverse of black holes, which can be entered from the outside but from which nothing can escape.</p>
+            
+            <div class="interactive-container">
+                <div class="visualization">
+                    <h3 class="visual-title">White Hole Visualization</h3>
+                    <div class="white-hole" id="whiteHole">
+                        <div class="white-hole-effect"></div>
+                    </div>
+                    <p>White holes emit matter and energy</p>
+                    
+                    <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="White hole concept" class="phenomenon-image">
+                    <p class="image-caption">Conceptual visualization of a white hole</p>
+                </div>
+                
+                <div class="info">
+                    <h3>Properties of White Holes</h3>
+                    <ul>
+                        <li>They are the time-reversed version of black holes</li>
+                        <li>Nothing can enter a white hole from the outside</li>
+                        <li>They emit matter and radiation</li>
+                        <li>Their existence is purely theoretical and not yet observed</li>
+                    </ul>
+                    
+                    <h3>Connection to Wormholes</h3>
+                    <p>Some theories suggest that a black hole in one universe could be connected to a white hole in another universe through a wormhole, creating an Einstein-Rosen bridge.</p>
+                    
+                    <div class="controls">
+                        <button class="control-btn" id="emitWhiteHole">Emit Matter</button>
+                        <button class="control-btn" id="resetWhiteHole">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Time Dilation Section -->
+        <section id="time-dilation" class="content-section">
+            <h2>Time Dilation Near Black Holes</h2>
+            <p>According to Einstein's theory of general relativity, time passes at different rates in regions of different gravitational potential. Near a black hole, where gravity is extremely strong, time passes much more slowly compared to regions with weaker gravity.</p>
+            
+            <div class="interactive-container">
+                <div class="visualization">
+                    <h3 class="visual-title">Time Dilation Comparison</h3>
+                    <div class="time-dilation">
+                        <div class="clock earth">
+                            <div class="clock-hand"></div>
+                            <div>Earth Time</div>
+                        </div>
+                        <div class="clock black-hole">
+                            <div class="clock-hand"></div>
+                            <div>Near Black Hole</div>
+                        </div>
+                    </div>
+                    <p>Notice how time passes slower near the black hole</p>
+                    
+                    <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Time dilation concept" class="phenomenon-image">
+                    <p class="image-caption">Visual representation of gravitational time dilation</p>
+                </div>
+                
+                <div class="info">
+                    <h3>Understanding Time Dilation</h3>
+                    <p>Time dilation occurs because massive objects like black holes warp the fabric of spacetime. The closer you are to a massive object, the slower time passes for you relative to observers further away.</p>
+                    
+                    <h3>Real-World Implications</h3>
+                    <ul>
+                        <li>GPS satellites must account for time dilation effects to maintain accuracy</li>
+                        <li>An astronaut near a black hole would age slower than people on Earth</li>
+                        <li>This effect is demonstrated in movies like Interstellar</li>
+                    </ul>
+                    
+                    <div class="controls">
+                        <button class="control-btn" id="startClocks">Start Clocks</button>
+                        <button class="control-btn" id="stopClocks">Stop Clocks</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cosmic Scale Section -->
+        <section id="scale" class="content-section">
+            <h2>Cosmic Scale Comparison</h2>
+            <p>Black holes and other cosmic objects come in vastly different sizes. Understanding their scale helps put these incredible phenomena into perspective.</p>
+            
+            <div class="interactive-container">
+                <div class="visualization">
+                    <h3 class="visual-title">Size Comparison</h3>
+                    <div class="scale-comparison">
+                        <div class="scale-item">
+                            <span class="scale-label">Earth</span>
+                            <div class="scale-bar-container">
+                                <div class="scale-bar" style="width: 5%;"></div>
+                            </div>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Sun</span>
+                            <div class="scale-bar-container">
+                                <div class="scale-bar" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Stellar Black Hole</span>
+                            <div class="scale-bar-container">
+                                <div class="scale-bar" style="width: 10%;"></div>
+                            </div>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Supermassive Black Hole</span>
+                            <div class="scale-bar-container">
+                                <div class="scale-bar" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="scale-item">
+                            <span class="scale-label">Solar System</span>
+                            <div class="scale-bar-container">
+                                <div class="scale-bar" style="width: 200%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Relative sizes of cosmic objects (not to actual scale)</p>
+                    
+                    <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Cosmic scale comparison" class="phenomenon-image">
+                    <p class="image-caption">Visualization of cosmic scales from planets to galaxies</p>
+                </div>
+                
+                <div class="info">
+                    <h3>Types of Black Holes by Size</h3>
+                    <ul>
+                        <li><strong>Primordial:</strong> Hypothetical tiny black holes formed in the early universe</li>
+                        <li><strong>Stellar:</strong> Formed from collapsing stars, 5-100 times the mass of our Sun</li>
+                        <li><strong>Intermediate:</strong> Between stellar and supermassive, 100-100,000 solar masses</li>
+                        <li><strong>Supermassive:</strong> Millions to billions of solar masses, found at galaxy centers</li>
+                    </ul>
+                    
+                    <h3>Notable Black Holes</h3>
+                    <ul>
+                        <li><strong>Cygnus X-1:</strong> First stellar black hole discovered</li>
+                        <li><strong>Sagittarius A*:</strong> Supermassive black hole at our galaxy's center</li>
+                        <li><strong>M87*:</strong> First black hole ever imaged</li>
+                        <li><strong>TON 618:</strong> One of the most massive known black holes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sci-Fi Connections Section -->
+        <section id="scifi" class="content-section">
+            <h2>Sci-Fi Connections</h2>
+            <p>Black holes and wormholes have captured the imagination of science fiction writers and filmmakers for decades. While often taking creative liberties, these depictions sometimes reflect real scientific concepts.</p>
+            
+            <div class="interactive-container">
+                <div class="visualization">
+                    <h3 class="visual-title">Interstellar's Gargantua</h3>
+                    <div class="scifi-black-hole" id="scifiBlackHole">
+                        <div class="black-hole" style="width: 180px; height: 180px;">
+                            <div class="accretion-disk" style="background: conic-gradient(from 0deg, #ffff00, #ff9900, #ff6600, #ffff00);"></div>
+                        </div>
+                    </div>
+                    <p>Hollywood's depiction of a black hole</p>
+                    
+                    <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Interstellar black hole" class="phenomenon-image">
+                    <p class="image-caption">Gargantua from the movie Interstellar</p>
+                </div>
+                
+                <div class="info">
+                    <h3>Notable Sci-Fi Depictions</h3>
+                    <ul>
+                        <li><strong>Interstellar (2014):</strong> Featured a scientifically accurate black hole visualization created with help from physicist Kip Thorne</li>
+                        <li><strong>Event Horizon (1997):</strong> A spaceship that creates an artificial black hole as a gateway to another dimension</li>
+                        <li><strong>Star Trek:</strong> Frequently uses wormholes as plot devices for travel across vast distances</li>
+                        <li><strong>Stargate:</strong> Features an ancient network of wormholes connecting different planets</li>
+                    </ul>
+                    
+                    <h3>Science vs. Fiction</h3>
+                    <p>While science fiction often takes creative liberties, it has sometimes inspired real scientific inquiry. The visual effects team for Interstellar actually published scientific papers based on their realistic rendering of a black hole.</p>
+                    
+                    <div class="controls">
+                        <button class="control-btn" id="toggleScifi">Toggle Sci-Fi Mode</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz Section -->
+        <section id="quiz" class="content-section">
+            <h2>Interactive Quiz</h2>
+            <p>Test your knowledge about black holes, wormholes, and related cosmic phenomena with this interactive quiz!</p>
+            
+            <div class="quiz-container">
+                <div class="quiz-question" id="question1">
+                    <h3>Question 1: What is the boundary around a black hole from which nothing can escape?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-correct="true">Event Horizon</div>
+                        <div class="quiz-option">Schwarzschild Radius</div>
+                        <div class="quiz-option">Accretion Disk</div>
+                        <div class="quiz-option">Singularity</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" id="question2">
+                    <h3>Question 2: What theoretical process causes black holes to slowly lose mass?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option">Cosmic Radiation</div>
+                        <div class="quiz-option" data-correct="true">Hawking Radiation</div>
+                        <div class="quiz-option">Gamma Ray Bursts</div>
+                        <div class="quiz-option">Solar Winds</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" id="question3">
+                    <h3>Question 3: What are ripples in spacetime caused by massive accelerating objects?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option">Electromagnetic Waves</div>
+                        <div class="quiz-option">Solar Flares</div>
+                        <div class="quiz-option" data-correct="true">Gravitational Waves</div>
+                        <div class="quiz-option">Cosmic Strings</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" id="question4">
+                    <h3>Question 4: What is the term for the stretching of objects by extreme tidal forces near a black hole?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option">Pulverization</div>
+                        <div class="quiz-option">Atomization</div>
+                        <div class="quiz-option" data-correct="true">Spaghettification</div>
+                        <div class="quiz-option">Liquefaction</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-result" id="quizResult"></div>
+            </div>
+            
+            <div class="controls">
+                <button class="control-btn" id="checkAnswers">Check Answers</button>
+                <button class="control-btn" id="resetQuiz">Reset Quiz</button>
+            </div>
+
+            <h3 style="margin-top: 40px;">Black Hole Simulation</h3>
+            <p>Drop objects into the black hole and observe what happens! Objects will automatically move toward the black hole due to its gravitational pull.</p>
+            <div class="simulation-area" id="simulationArea">
+                <div class="simulation-black-hole" id="simBlackHole"></div>
+            </div>
+            <div class="controls">
+                <button class="control-btn" id="addObject">Add Object</button>
+                <button class="control-btn" id="clearObjects">Clear Objects</button>
+            </div>
+        </section>
+
+        <!-- Fun Facts Section -->
+        <section id="facts" class="content-section">
+            <h2>Fun Facts About Black Holes & Wormholes</h2>
+            <p>Black holes and wormholes are fascinating concepts that challenge our understanding of the universe. Click the button below to reveal random facts about these cosmic phenomena.</p>
+            
+            <div class="facts-grid" id="factsGrid">
+                <!-- Facts will be added dynamically -->
+            </div>
+            
+            <div class="controls" style="margin-top: 30px;">
+                <button class="control-btn" id="randomFact">Show Random Fact</button>
+                <button class="control-btn" id="clearFacts">Clear All Facts</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Tab Navigation
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons and sections
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Show corresponding section
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Black Hole Interactions
+        const blackHole = document.getElementById('blackHole');
+        const toggleSpinBtn = document.getElementById('toggleSpin');
+        const resetBlackHoleBtn = document.getElementById('resetBlackHole');
+        
+        blackHole.addEventListener('click', () => {
+            blackHole.classList.toggle('active');
+        });
+        
+        toggleSpinBtn.addEventListener('click', () => {
+            blackHole.classList.toggle('active');
+        });
+        
+        resetBlackHoleBtn.addEventListener('click', () => {
+            blackHole.classList.remove('active');
+        });
+
+        // Supernova Interactions
+        const supernova = document.getElementById('supernova');
+        const triggerSupernovaBtn = document.getElementById('triggerSupernova');
+        const resetSupernovaBtn = document.getElementById('resetSupernova');
+        
+        supernova.addEventListener('click', () => {
+            supernova.classList.add('active');
+            setTimeout(() => {
+                supernova.classList.remove('active');
+            }, 2000);
+        });
+        
+        triggerSupernovaBtn.addEventListener('click', () => {
+            supernova.classList.add('active');
+            setTimeout(() => {
+                supernova.classList.remove('active');
+            }, 2000);
+        });
+        
+        resetSupernovaBtn.addEventListener('click', () => {
+            supernova.classList.remove('active');
+        });
+
+        // Gravitational Waves Interactions
+        const gravitationalWaves = document.getElementById('gravitationalWaves');
+        const triggerWavesBtn = document.getElementById('triggerWaves');
+        const resetWavesBtn = document.getElementById('resetWaves');
+        
+        gravitationalWaves.addEventListener('click', () => {
+            gravitationalWaves.classList.toggle('active');
+        });
+        
+        triggerWavesBtn.addEventListener('click', () => {
+            gravitationalWaves.classList.add('active');
+        });
+        
+        resetWavesBtn.addEventListener('click', () => {
+            gravitationalWaves.classList.remove('active');
+        });
+
+        // Spaghettification Simulation
+        const stretchObjectBtn = document.getElementById('stretchObject');
+        const resetObjectBtn = document.getElementById('resetObject');
+        const stretchedObject = document.getElementById('stretchedObject');
+        
+        stretchObjectBtn.addEventListener('click', () => {
+            stretchedObject.classList.add('stretched');
+        });
+        
+        resetObjectBtn.addEventListener('click', () => {
+            stretchedObject.classList.remove('stretched');
+        });
+
+        // Wormhole Interactions
+        const activateWormholeBtn = document.getElementById('activateWormhole');
+        const resetWormholeBtn = document.getElementById('resetWormhole');
+        const wormhole = document.getElementById('wormhole');
+        
+        activateWormholeBtn.addEventListener('click', () => {
+            wormhole.style.transform = 'scale(1.2)';
+            document.querySelector('.wormhole-tunnel').style.animation = 'tunnelSpin 1s infinite linear';
+        });
+        
+        resetWormholeBtn.addEventListener('click', () => {
+            wormhole.style.transform = 'scale(1)';
+            document.querySelector('.wormhole-tunnel').style.animation = 'none';
+        });
+
+        // Time Dilation Clocks
+        const startClocksBtn = document.getElementById('startClocks');
+        const stopClocksBtn = document.getElementById('stopClocks');
+        const earthClock = document.querySelector('.clock.earth .clock-hand');
+        const blackHoleClock = document.querySelector('.clock.black-hole .clock-hand');
+        
+        startClocksBtn.addEventListener('click', () => {
+            earthClock.style.animation = 'clockTick 1s infinite linear';
+            blackHoleClock.style.animation = 'clockTick 3s infinite linear';
+        });
+        
+        stopClocksBtn.addEventListener('click', () => {
+            earthClock.style.animation = 'none';
+            blackHoleClock.style.animation = 'none';
+        });
+
+        // Quiz Functionality
+        const checkAnswersBtn = document.getElementById('checkAnswers');
+        const resetQuizBtn = document.getElementById('resetQuiz');
+        const quizResult = document.getElementById('quizResult');
+        
+        // Track selected answers
+        let selectedAnswers = {};
+        
+        // Add click event to all quiz options
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', () => {
+                const question = option.closest('.quiz-question');
+                const questionId = question.id;
+                
+                // Remove selected class from all options in this question
+                question.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+                
+                // Store the selected answer
+                selectedAnswers[questionId] = option.textContent;
+            });
+        });
+        
+        checkAnswersBtn.addEventListener('click', () => {
+            let correctAnswers = 0;
+            const totalQuestions = 4;
+            
+            // Check each question
+            document.querySelectorAll('.quiz-question').forEach(question => {
+                const questionId = question.id;
+                const correctOption = question.querySelector('.quiz-option[data-correct="true"]');
+                const selectedOption = question.querySelector('.quiz-option.selected');
+                
+                if (selectedOption) {
+                    if (selectedOption === correctOption) {
+                        correctAnswers++;
+                        selectedOption.classList.add('correct');
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        correctOption.classList.add('correct');
+                    }
+                } else {
+                    // If no option was selected, show the correct one
+                    correctOption.classList.add('correct');
+                }
+            });
+            
+            const percentage = (correctAnswers / totalQuestions) * 100;
+            quizResult.textContent = `You got ${correctAnswers} out of ${totalQuestions} correct (${percentage}%)`;
+            
+            if (percentage >= 75) {
+                quizResult.style.backgroundColor = 'rgba(0, 200, 0, 0.3)';
+                quizResult.style.border = '1px solid #00ff00';
+                quizResult.style.color = '#a0ffa0';
+            } else if (percentage >= 50) {
+                quizResult.style.backgroundColor = 'rgba(255, 165, 0, 0.3)';
+                quizResult.style.border = '1px solid #ffa500';
+                quizResult.style.color = '#ffd700';
+            } else {
+                quizResult.style.backgroundColor = 'rgba(200, 0, 0, 0.3)';
+                quizResult.style.border = '1px solid #ff0000';
+                quizResult.style.color = '#ffa0a0';
+            }
+        });
+        
+        resetQuizBtn.addEventListener('click', () => {
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.classList.remove('correct', 'incorrect', 'selected');
+            });
+            quizResult.textContent = '';
+            quizResult.style.backgroundColor = '';
+            quizResult.style.border = '';
+            quizResult.style.color = '';
+            selectedAnswers = {};
+        });
+
+        // Simulation Area
+        const simulationArea = document.getElementById('simulationArea');
+        const simBlackHole = document.getElementById('simBlackHole');
+        const addObjectBtn = document.getElementById('addObject');
+        const clearObjectsBtn = document.getElementById('clearObjects');
+        let objectCount = 0;
+        
+        addObjectBtn.addEventListener('click', () => {
+            objectCount++;
+            const newObject = document.createElement('div');
+            newObject.className = 'sim-object';
+            newObject.textContent = objectCount;
+            
+            // Position object randomly at the top
+            const startLeft = Math.random() * 80 + 10;
+            newObject.style.top = '20px';
+            newObject.style.left = `${startLeft}%`;
+            newObject.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 70%)`;
+            
+            // Add to simulation area
+            simulationArea.appendChild(newObject);
+            
+            // After a brief delay, start the animation
+            setTimeout(() => {
+                // Calculate black hole position
+                const blackHoleRect = simBlackHole.getBoundingClientRect();
+                const simulationRect = simulationArea.getBoundingClientRect();
+                
+                // Calculate target position (center of black hole)
+                const targetTop = blackHoleRect.top - simulationRect.top + blackHoleRect.height / 2;
+                const targetLeft = blackHoleRect.left - simulationRect.left + blackHoleRect.width / 2;
+                
+                // Move object towards black hole
+                newObject.style.top = `${targetTop}px`;
+                newObject.style.left = `${targetLeft}px`;
+                newObject.style.transform = 'translate(-50%, -50%) scale(0.1)';
+                
+                // Remove object after animation completes
+                setTimeout(() => {
+                    if (simulationArea.contains(newObject)) {
+                        simulationArea.removeChild(newObject);
+                    }
+                }, 3000);
+            }, 100);
+        });
+        
+        clearObjectsBtn.addEventListener('click', () => {
+            document.querySelectorAll('.sim-object').forEach(obj => {
+                simulationArea.removeChild(obj);
+            });
+            objectCount = 0;
+        });
+
+        // Random Fact Generator
+        const randomFactBtn = document.getElementById('randomFact');
+        const clearFactsBtn = document.getElementById('clearFacts');
+        const factsGrid = document.getElementById('factsGrid');
+        
+        // Array of facts
+        const facts = [
+            {
+                title: "Supermassive Black Holes",
+                content: "Most galaxies, including our Milky Way, have supermassive black holes at their centers with masses millions to billions times that of our Sun."
+            },
+            {
+                title: "First Black Hole Image",
+                content: "In 2019, the Event Horizon Telescope collaboration released the first ever image of a black hole, located in the galaxy M87."
+            },
+            {
+                title: "Time Travel Possibility",
+                content: "Some theoretical models suggest that traversable wormholes could potentially allow for time travel, though this remains highly speculative."
+            },
+            {
+                title: "Black Hole Evaporation",
+                content: "Stephen Hawking theorized that black holes slowly lose mass over time through Hawking radiation, eventually evaporating completely."
+            },
+            {
+                title: "Wormhole Stability",
+                content: "Most theoretical wormholes would be highly unstable and would collapse instantly unless held open by exotic matter with negative energy density."
+            },
+            {
+                title: "No Hair Theorem",
+                content: "Black holes are thought to be remarkably simple objects, characterized only by their mass, charge, and angular momentum - described as having 'no hair.'"
+            },
+            {
+                title: "Black Hole Temperature",
+                content: "Despite being black, black holes have a temperature proportional to their surface gravity, with smaller black holes being hotter than larger ones."
+            },
+            {
+                title: "Wormholes and Time",
+                content: "If wormholes exist, they could potentially connect not just different points in space, but different points in time as well."
+            },
+            {
+                title: "Black Hole Spin",
+                content: "Black holes can spin at incredible speeds, with some rotating at nearly the speed of light."
+            },
+            {
+                title: "Micro Black Holes",
+                content: "Theoretically, tiny black holes could have formed in the early universe, but none have been detected yet."
+            },
+            {
+                title: "Information Paradox",
+                content: "One of the biggest mysteries in physics is what happens to information that falls into a black hole."
+            },
+            {
+                title: "Gravitational Time Dilation",
+                content: "Time passes more slowly near a black hole due to extreme gravity - a phenomenon called gravitational time dilation."
+            }
+        ];
+        
+        // Track which facts have been shown
+        let shownFacts = new Set();
+        
+        randomFactBtn.addEventListener('click', () => {
+            // If all facts have been shown, reset the set
+            if (shownFacts.size >= facts.length) {
+                shownFacts.clear();
+            }
+            
+            // Find a fact that hasn't been shown yet
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * facts.length);
+            } while (shownFacts.has(randomIndex));
+            
+            // Mark this fact as shown
+            shownFacts.add(randomIndex);
+            
+            // Create and display the fact card
+            const fact = facts[randomIndex];
+            const factCard = document.createElement('div');
+            factCard.className = 'fact-card visible';
+            factCard.innerHTML = `
+                <h3>${fact.title}</h3>
+                <p>${fact.content}</p>
+            `;
+            
+            // Add to the grid
+            factsGrid.appendChild(factCard);
+            
+            // Scroll to the new card
+            factCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        
+        clearFactsBtn.addEventListener('click', () => {
+            // Remove all fact cards
+            factsGrid.innerHTML = '';
+            // Reset the shown facts set
+            shownFacts.clear();
+        });
+
+        // Home Button Functionality
+        const homeBtn = document.querySelector('.home-btn');
+        homeBtn.addEventListener('click', (e) => {
+            
+            window.location.href = 'index.html';
+        });
+
+        // Add some initial animations when page loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                blackHole.classList.add('active');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

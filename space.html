@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmo Explorer - Space Missions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <style>
+        :root {
+            --primary: #0b0b1d;
+            --secondary: #1a1a3a;
+            --accent: #4d5df9;
+            --accent-light: #6a7aff;
+            --text: #ffffff;
+            --text-dim: #e0e0ff;
+            --star-color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 11, 29, 0.85);
+            z-index: -1;
+        }
+
+        /* Home Button */
+        .home-button {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 12px 25px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(77, 93, 249, 0.4);
+        }
+
+        .home-button:hover {
+            background: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(77, 93, 249, 0.6);
+        }
+
+        /* Header Section */
+        .header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .asteroid-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            position: relative;
+            text-shadow: 0 0 20px var(--accent);
+            background: linear-gradient(to right, #ffffff, #a0a0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .intro-text {
+            max-width: 800px;
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            color: var(--text-dim);
+            font-weight: 600;
+            line-height: 1.8;
+        }
+
+        .header-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .header-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Rocket Launch Animation */
+        .launch-rocket {
+            position: fixed;
+            width: 50px;
+            height: 100px;
+            z-index: 999;
+            transition: all 4s ease-in-out;
+            opacity: 1;
+        }
+
+        .rocket-left-launch {
+            left: 5%;
+            bottom: -150px;
+        }
+
+        .rocket-right-launch {
+            right: 5%;
+            bottom: -150px;
+        }
+
+        .rocket-body {
+            width: 50px;
+            height: 80px;
+            background: linear-gradient(to bottom, #ffffff, #b0b0b0);
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            box-shadow: 0 0 10px rgba(77, 93, 249, 0.7);
+        }
+
+        .rocket-window {
+            width: 25px;
+            height: 25px;
+            background: radial-gradient(circle, #4d5df9, #1a1a3a);
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            left: 12.5px;
+            border: 2px solid #ffffff;
+        }
+
+        .rocket-fin {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid #a0a0a0;
+            position: absolute;
+            bottom: -30px;
+            left: 10px;
+        }
+
+        .rocket-flame {
+            position: absolute;
+            bottom: -60px;
+            left: 15px;
+            width: 20px;
+            height: 60px;
+            background: linear-gradient(to bottom, #ff2200, #ff7700, #ffff00);
+            border-radius: 50% 50% 0 0;
+            filter: blur(5px);
+            animation: flame 0.3s infinite alternate;
+        }
+
+        @keyframes flame {
+            0% {
+                height: 60px;
+                opacity: 1;
+                transform: scaleY(1);
+            }
+            100% {
+                height: 80px;
+                opacity: 0.8;
+                transform: scaleY(1.2);
+            }
+        }
+
+        .rocket-details {
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(to right, #ff4500, #ffa500);
+            bottom: 15px;
+            border-radius: 3px;
+        }
+
+        /* Section Styling */
+        section {
+            min-height: 100vh;
+            padding: 100px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-header {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: var(--text);
+            text-align: center;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 800;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        /* Famous Missions Section */
+        .missions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .mission-card {
+            background: rgba(26, 26, 58, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(77, 93, 249, 0.2);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(77, 93, 249, 0.4);
+        }
+
+        .mission-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .mission-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .mission-card:hover .mission-image img {
+            transform: scale(1.1);
+        }
+
+        .mission-content {
+            padding: 25px;
+        }
+
+        .mission-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .mission-description {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        /* Categories Section */
+        .categories-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .category-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background: rgba(26, 26, 58, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(77, 93, 249, 0.2);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.1);
+        }
+
+        .category-content {
+            padding: 25px;
+        }
+
+        .category-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .category-description {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        /* Timeline Map Section */
+        .timeline-map-container {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            margin: 50px 0;
+            height: 500px;
+        }
+
+        .timeline-path {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .timeline-rocket {
+            position: absolute;
+            width: 40px;
+            height: 80px;
+            z-index: 10;
+            left: 0%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: left 1s ease-in-out;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translate(-50%, -50%);
+            border: 3px solid transparent;
+            z-index: 5;
+        }
+
+        .timeline-marker:hover {
+            background: var(--accent);
+            transform: translate(-50%, -50%) scale(1.2);
+            border-color: var(--accent-light);
+        }
+
+        .timeline-marker.active {
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--accent);
+            transform: translate(-50%, -50%) scale(1.1);
+            border-color: white;
+        }
+
+        .timeline-year {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            white-space: nowrap;
+            font-weight: 700;
+            background: rgba(26, 26, 58, 0.9);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .timeline-content {
+            margin-top: 100px;
+            padding: 30px;
+            background: rgba(26, 26, 58, 0.8);
+            border-radius: 10px;
+            display: none;
+            border: 1px solid rgba(77, 93, 249, 0.2);
+            transition: all 0.5s ease;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .timeline-content.active {
+            display: block;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .timeline-content p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        /* Future Missions Section */
+        .future-missions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .future-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background: rgba(26, 26, 58, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(77, 93, 249, 0.2);
+        }
+
+        .future-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .future-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .future-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .future-card:hover .future-image img {
+            transform: scale(1.1);
+        }
+
+        .future-content {
+            padding: 25px;
+        }
+
+        .future-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .future-description {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        /* Discoveries Section */
+        .discoveries-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .discovery-card {
+            background: rgba(26, 26, 58, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(77, 93, 249, 0.2);
+        }
+
+        .discovery-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .discovery-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .discovery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .discovery-card:hover .discovery-image img {
+            transform: scale(1.1);
+        }
+
+        .discovery-content {
+            padding: 25px;
+        }
+
+        .discovery-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .discovery-description {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .asteroid-title {
+                font-size: 4rem;
+            }
+            
+            .section-header {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .asteroid-title {
+                font-size: 3rem;
+            }
+            
+            .section-header {
+                font-size: 2rem;
+            }
+            
+            .home-button {
+                top: 20px;
+                right: 20px;
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .header-image {
+                height: 350px;
+            }
+            
+            .timeline-map-container {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .asteroid-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-header {
+                font-size: 1.8rem;
+            }
+            
+            .home-button {
+                top: 15px;
+                right: 15px;
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+            
+            .header-image {
+                height: 250px;
+            }
+            
+            .timeline-map-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Button -->
+    <a href="index.html" class="home-button">HOME</a>
+
+    <!-- Rocket Launch Elements -->
+    <div class="launch-rocket rocket-left-launch">
+        <div class="rocket-body">
+            <div class="rocket-window"></div>
+            <div class="rocket-details"></div>
+        </div>
+        <div class="rocket-fin"></div>
+        <div class="rocket-flame"></div>
+    </div>
+    
+    <div class="launch-rocket rocket-right-launch">
+        <div class="rocket-body">
+            <div class="rocket-window"></div>
+            <div class="rocket-details"></div>
+        </div>
+        <div class="rocket-fin"></div>
+        <div class="rocket-flame"></div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header" id="header">
+        <h1 class="asteroid-title">SPACE MISSIONS</h1>
+        
+        <div class="header-image">
+            <img src="miss.jpg" alt="Space Exploration">
+        </div>
+        
+        <p class="intro-text">Embark on a journey through humanity's greatest adventures beyond Earth. From the first satellites to interstellar probes, explore how space missions have expanded our understanding of the cosmos and our place within it.</p>
+    </header>
+
+    <!-- Famous Missions Section -->
+    <section id="famous-missions">
+        <h2 class="section-header">Famous Space Missions</h2>
+        <div class="missions-grid">
+            <div class="mission-card">
+                <div class="mission-image">
+                    <img src="chandrayan.jpg" alt="Chandrayaan">
+                </div>
+                <div class="mission-content">
+                    <h3 class="mission-name">Chandrayaan</h3>
+                    <p class="mission-description">India's lunar exploration program that made significant discoveries about water molecules on the Moon.</p>
+                </div>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-image">
+                    <img src="mangalyaan.jpg" alt="Mangalyaan">
+                </div>
+                <div class="mission-content">
+                    <h3 class="mission-name">Mangalyaan</h3>
+                    <p class="mission-description">India's Mars Orbiter Mission, the first Asian spacecraft to enter Mars orbit on its first attempt.</p>
+                </div>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-image">
+                    <img src="apolo.jpeg" alt="Apollo 11">
+                </div>
+                <div class="mission-content">
+                    <h3 class="mission-name">Apollo 11</h3>
+                    <p class="mission-description">The first crewed mission to land on the Moon, with Neil Armstrong and Buzz Aldrin in 1969.</p>
+                </div>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-image">
+                    <img src="voyager.jpg" alt="Voyager">
+                </div>
+                <div class="mission-content">
+                    <h3 class="mission-name">Voyager</h3>
+                    <p class="mission-description">Twin spacecraft that explored the outer planets and are now in interstellar space.</p>
+                </div>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-image">
+                    <img src="Hubble.webp" alt="Hubble">
+                </div>
+                <div class="mission-content">
+                    <h3 class="mission-name">Hubble Telescope</h3>
+                    <p class="mission-description">Revolutionized astronomy with breathtaking images of distant galaxies and nebulae.</p>
+                </div>
+            </div>
+            
+            <div class="mission-card">
+                <div class="mission-image">
+                    <img src="iss.jpg" alt="International Space Station">
+                </div>
+                <div class="mission-content">
+                    <h3 class="mission-name">International Space Station</h3>
+                    <p class="mission-description">A habitable artificial satellite in low Earth orbit, a symbol of international cooperation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories">
+        <h2 class="section-header">Categories of Missions</h2>
+        <div class="categories-container">
+            <div class="category-card">
+                <div class="category-image">
+                    <img src="orbital.jpg" alt="Orbital Missions">
+                </div>
+                <div class="category-content">
+                    <h3 class="category-name">Orbital Missions</h3>
+                    <p class="category-description">Spacecraft designed to orbit Earth or other celestial bodies for observation, communication, or research purposes.</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-image">
+                    <img src="pexploration.webp" alt="Planetary Exploration">
+                </div>
+                <div class="category-content">
+                    <h3 class="category-name">Planetary Exploration</h3>
+                    <p class="category-description">Missions focused on studying planets, moons, and other bodies within our solar system.</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-image">
+                    <img src="deep.jpg" alt="Deep Space Missions">
+                </div>
+                <div class="category-content">
+                    <h3 class="category-name">Deep Space Missions</h3>
+                    <p class="category-description">Voyages beyond our solar system to study interstellar space and distant cosmic phenomena.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Future Missions Section -->
+    <section id="future-missions">
+        <h2 class="section-header">Future Missions</h2>
+        <div class="future-missions">
+            <div class="future-card">
+                <div class="future-image">
+                    <img src="artemis.jpg" alt="Artemis Program">
+                </div>
+                <div class="future-content">
+                    <h3 class="future-name">Artemis Program</h3>
+                    <p class="future-description">NASA's program to return humans to the Moon, including the first woman and person of color, and establish sustainable exploration.</p>
+                </div>
+            </div>
+            
+            <div class="future-card">
+                <div class="future-image">
+                    <img src="sample.jpg" alt="Mars Sample Return">
+                </div>
+                <div class="future-content">
+                    <h3 class="future-name">Mars Sample Return</h3>
+                    <p class="future-description">Ambitious mission to collect samples from Mars and return them to Earth for detailed analysis.</p>
+                </div>
+            </div>
+            
+            <div class="future-card">
+                <div class="future-image">
+                    <img src="europa.jpg" alt="Europa Clipper">
+                </div>
+                <div class="future-content">
+                    <h3 class="future-name">Europa Clipper</h3>
+                    <p class="future-description">Mission to study Jupiter's moon Europa, which has a subsurface ocean that could harbor life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discoveries Section -->
+    <section id="discoveries">
+        <h2 class="section-header">Key Discoveries</h2>
+        <div class="discoveries-container">
+            <div class="discovery-card">
+                <div class="discovery-image">
+                    <img src="wmoon.jpg" alt="Water on Moon">
+                </div>
+                <div class="discovery-content">
+                    <h3 class="discovery-name">Water on Moon</h3>
+                    <p class="discovery-description">Multiple missions confirmed the presence of water ice in permanently shadowed craters at the Moon's poles.</p>
+                </div>
+            </div>
+            
+            <div class="discovery-card">
+                <div class="discovery-image">
+                    <img src="methane.jpg" alt="Methane on Mars">
+                </div>
+                <div class="discovery-content">
+                    <h3 class="discovery-name">Methane on Mars</h3>
+                    <p class="discovery-description">Curiosity rover detected seasonal variations of methane gas, which could indicate biological or geological activity.</p>
+                </div>
+            </div>
+            
+            <div class="discovery-card">
+                <div class="discovery-image">
+                    <img src="thousand.webp" alt="Exoplanets">
+                </div>
+                <div class="discovery-content">
+                    <h3 class="discovery-name">Thousands of Exoplanets</h3>
+                    <p class="discovery-description">Space telescopes like Kepler and TESS have discovered thousands of planets orbiting other stars.</p>
+                </div>
+            </div>
+            
+            <div class="discovery-card">
+                <div class="discovery-image">
+                    <img src="waves.jpg" alt="Gravitational Waves">
+                </div>
+                <div class="discovery-content">
+                    <h3 class="discovery-name">Gravitational Waves</h3>
+                    <p class="discovery-description">Space-based observatories are being developed to detect gravitational waves from merging supermassive black holes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Rocket launch animation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const leftRocket = document.querySelector('.rocket-left-launch');
+            const rightRocket = document.querySelector('.rocket-right-launch');
+            
+            // Start rocket launch animation after a brief delay
+            setTimeout(function() {
+                leftRocket.style.bottom = '100vh';
+                leftRocket.style.opacity = '0';
+                
+                rightRocket.style.bottom = '100vh';
+                rightRocket.style.opacity = '0';
+            }, 800);
+            
+            // Remove rockets from DOM after animation completes
+            setTimeout(function() {
+                leftRocket.remove();
+                rightRocket.remove();
+            }, 4800);
+        });
+
+        // Timeline Map functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const markers = document.querySelectorAll('.timeline-marker');
+            const contents = document.querySelectorAll('.timeline-content');
+            const timelineRocket = document.querySelector('.timeline-rocket');
+            
+            markers.forEach(marker => {
+                marker.addEventListener('click', function() {
+                    const year = this.getAttribute('data-year');
+                    const leftPosition = this.style.left;
+                    
+                    // Update active marker
+                    markers.forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Move the rocket to the selected marker
+                    timelineRocket.style.left = leftPosition;
+                    
+                    // Show corresponding content
+                    contents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.getAttribute('data-year') === year) {
+                            setTimeout(() => {
+                                content.classList.add('active');
+                            }, 100);
+                        }
+                    });
+                });
+            });
+            
+            // Initialize first marker as active
+            if (markers.length > 0) {
+                markers[0].click();
+            }
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

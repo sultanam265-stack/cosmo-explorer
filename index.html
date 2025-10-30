@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmo Explorer | Journey Through the Cosmos</title>
+    <!-- Space-Themed Favicons -->
+<link rel="icon" type="image/png" sizes="32x32" href="https://cdn-icons-png.flaticon.com/512/3212/3212608.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://cdn-icons-png.flaticon.com/512/3212/3212608.png">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3212/3212608.png">
+<meta name="theme-color" content="#0a0a1a">
+<meta name="msapplication-TileImage" content="https://cdn-icons-png.flaticon.com/512/3212/3212608.png">
+<meta name="msapplication-TileColor" content="#0a0a1a">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Exo+2:wght@300;400;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4cc9f0;
+            --secondary: #4361ee;
+            --accent: #7209b7;
+            --dark: #0a0a1a;
+            --light: #e0e0e0;
+            --neon-glow: 0 0 10px rgba(76, 201, 240, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--dark) url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 26, 0.7);
+            z-index: -1;
+        }
+
+        /* Opening Video Styles */
+        #opening-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1000;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        #opening-video.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Main Content Styles */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary);
+            margin-right: auto;
+            position: relative;
+            transition: all 0.5s ease;
+            text-shadow: 0 0 5px rgba(76, 201, 240, 0.5);
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--light);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.8s;
+        }
+
+        /* Module Styles */
+        .modules-container {
+            padding: 40px 0 80px;
+        }
+
+        .module {
+            display: flex;
+            align-items: center;
+            margin: 60px 0;
+            min-height: 450px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+            background: rgba(15, 15, 35, 0.4);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(76, 201, 240, 0.1);
+        }
+
+        .module.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .module:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .module-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            transition: all 0.6s ease;
+            position: relative;
+            z-index: 2;
+            height: 400px;
+        }
+
+        .module-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(76, 201, 240, 0.1), rgba(67, 97, 238, 0.05));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+
+        .module-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 50px rgba(76, 201, 240, 0.2);
+        }
+
+        .module-image:hover::before {
+            opacity: 1;
+        }
+
+        .module-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .module-image:hover img {
+            transform: scale(1.08);
+        }
+
+        .module-content {
+            flex: 1;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .module-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .module-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .module-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #d0d0d0;
+            line-height: 1.8;
+        }
+
+        .planets-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .planet-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .planet-item:hover {
+            background: rgba(76, 201, 240, 0.1);
+            transform: translateX(5px);
+        }
+
+        .planet-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .mercury { background: #8C7853; }
+        .venus { background: #E39E54; }
+        .earth { background: #6B93D6; }
+        .mars { background: #CD5C5C; }
+        .jupiter { background: #C19A6B; }
+        .saturn { background: #F0E68C; }
+        .uranus { background: #AFEEEE; }
+        .neptune { background: #4169E1; }
+
+        .explore-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 32px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.6);
+        }
+
+        .explore-btn:active {
+            transform: translateY(1px);
+        }
+
+        .explore-btn i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .explore-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .explore-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .explore-btn:hover::after {
+            left: 100%;
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(76, 201, 240, 0.2) 0%, transparent 70%);
+            animation: float 15s infinite linear;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-duration: 25s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 85%;
+            animation-duration: 20s;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 80%;
+            left: 15%;
+            animation-duration: 30s;
+            animation-delay: 5s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 40%;
+            left: 75%;
+            animation-duration: 35s;
+            animation-delay: 7s;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0 30px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 0 10px;
+            color: var(--light);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, 30px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, 60px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-20px, 30px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .module {
+                flex-direction: column;
+                text-align: center;
+                margin: 50px 0;
+            }
+            
+            .module:nth-child(even) {
+                flex-direction: column;
+            }
+            
+            .module-content {
+                padding: 30px 0 0 0;
+            }
+            
+            .logo {
+                font-size: 2.8rem;
+            }
+            
+            .hero h2 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .module-title {
+                font-size: 2.2rem;
+            }
+            
+            .module-text {
+                font-size: 1.1rem;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .planets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .module-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .module-title {
+                font-size: 1.8rem;
+            }
+            
+            .explore-btn {
+                padding: 12px 25px;
+            }
+            
+            .module-image {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Opening Video -->
+    <video id="opening-video" autoplay muted>
+        <source src="https://assets.codepen.io/1468070/solar-system.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Floating Background Elements -->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <header>
+            <h1 class="logo">COSMO EXPLORER</h1>
+        </header>
+
+        <section class="hero">
+            <h2>Journey Through the Cosmos</h2>
+            <p>Explore the wonders of our universe, from the familiar planets of our solar system to the mysterious phenomena at the edge of spacetime.</p>
+        </section>
+
+        <main id="modules" class="modules-container">
+            <!-- Module 1: Planets -->
+            <section class="module" id="module1">
+                <div class="module-image">
+                    <img src="https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Solar System Planets">
+                </div>
+                <div class="module-content">
+                    <h2 class="module-title">Our Solar System</h2>
+                    <p class="module-text">Our solar system consists of the Sun and everything bound to it by gravity - eight planets, five dwarf planets, and millions of asteroids, comets, and meteoroids. Each planet has unique characteristics that make it fascinating to explore.</p>
+                    
+                    <div class="planets-grid">
+                        <div class="planet-item">
+                            <div class="planet-icon mercury">M</div>
+                            <span>Mercury - Closest to the Sun</span>
+                        </div>
+                        <div class="planet-item">
+                            <div class="planet-icon venus">V</div>
+                            <span>Venus - Hottest planet</span>
+                        </div>
+                        <div class="planet-item">
+                            <div class="planet-icon earth">E</div>
+                            <span>Earth - Our home planet</span>
+                        </div>
+                        <div class="planet-item">
+                            <div class="planet-icon mars">M</div>
+                            <span>Mars - The Red Planet</span>
+                        </div>
+                        <div class="planet-item">
+                            <div class="planet-icon jupiter">J</div>
+                            <span>Jupiter - Largest planet</span>
+                        </div>
+                        <div class="planet-item">
+                            <div class="planet-icon saturn">S</div>
+                            <span>Saturn - Famous for its rings</span>
+                        </div>
+                        <div class="planet-item">
+                            <div class="planet-icon uranus">U</div>
+                            <span>Uranus - Ice giant</span>
+                        </div>
+                        <div class="planet-item">
+                            <div class="planet-icon neptune">N</div>
+                            <span>Neptune - Windy blue planet</span>
+                        </div>
+                    </div>
+                    
+                    <a href="planets.html" class="explore-btn">Explore More <i class="fas fa-rocket"></i></a>
+                </div>
+            </section>
+
+            <!-- Module 2: Space Missions -->
+            <section class="module" id="module2">
+                <div class="module-image">
+                    <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Space mission">
+                </div>
+                <div class="module-content">
+                    <h2 class="module-title">Space Missions</h2>
+                    <p class="module-text">Humanity's journey to the stars has been marked by incredible achievements. From the first satellite to landing on the Moon, and now planning missions to Mars, space exploration continues to push the boundaries of what's possible. Discover the past, present, and future of space missions that expand our understanding of the cosmos and our place within it.</p>
+                    <a href="space.html" class="explore-btn">Explore More <i class="fas fa-satellite"></i></a>
+                </div>
+            </section>
+
+            <!-- Module 3: Cosmic Phenomena -->
+            <section class="module" id="module3">
+                <div class="module-image">
+                    <img src="https://images.unsplash.com/photo-1464802686167-b939a6910659?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Cosmic phenomena">
+                </div>
+                <div class="module-content">
+                    <h2 class="module-title">Cosmic Phenomena</h2>
+                    <p class="module-text">The universe is filled with extraordinary phenomena that challenge our understanding of physics. Black holes, with gravity so intense that not even light can escape, warp spacetime itself. Wormholes represent hypothetical shortcuts through the fabric of the cosmos. Nebulae, supernovae, and quasars showcase the incredible power and beauty of cosmic events that shape galaxies and create the elements essential for life.</p>
+                    <a href="extra.html" class="explore-btn">Explore More <i class="fas fa-infinity"></i></a>
+                </div>
+            </section>
+
+            <!-- Module 4: Exoplanets and Other Solar Systems -->
+            <section class="module" id="module4">
+                <div class="module-image">
+                    <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Exoplanets and other solar systems">
+                </div>
+                <div class="module-content">
+                    <h2 class="module-title">Exoplanets and Other Solar Systems</h2>
+                    <p class="module-text">Beyond our solar system lie thousands of confirmed exoplanets orbiting distant stars. These alien worlds range from gas giants larger than Jupiter to rocky planets in habitable zones where liquid water could exist. Some solar systems contain multiple stars, while others have planets with orbits and characteristics unlike anything in our own cosmic neighborhood. The search for Earth-like planets continues to reveal the incredible diversity of planetary systems throughout our galaxy.</p>
+                    <a href="exoplanets.html " target="_blank" class="explore-btn" >Explore More <i class="fas fa-globe-americas"></i></a>
+                </div>
+            </section>
+
+            <!-- Module 5: Space Technology and Future Concepts -->
+            <section class="module" id="module5">
+                <div class="module-image">
+                    <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Space technology">
+                </div>
+                <div class="module-content">
+                    <h2 class="module-title">Space Technology and Future Concepts</h2>
+                    <p class="module-text">The future of space exploration depends on revolutionary technologies currently in development. From reusable rockets and advanced propulsion systems to space habitats and asteroid mining, humanity is preparing for a new era of cosmic discovery. Concepts like space elevators, warp drives, and Dyson spheres represent the cutting edge of theoretical physics and engineering that could one day make interstellar travel and cosmic resource utilization a reality.</p>
+                    <a href="space-technology.html" class="explore-btn">Explore More <i class="fas fa-microchip"></i></a>
+                </div>
+            </section>
+
+            <!-- Module 6: Stars and Constellations -->
+            <section class="module" id="module6">
+                <div class="module-image">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Stars and constellations">
+                </div>
+                <div class="module-content">
+                    <h2 class="module-title">Stars and Constellations</h2>
+                    <p class="module-text">Stars are the fundamental building blocks of galaxies, each a massive, luminous sphere of plasma held together by gravity. They form patterns in the night sky known as constellations, which have guided navigators and inspired myths for millennia. From the life cycle of stars—from stellar nurseries to supernovae—to the cultural significance of constellations across different civilizations, these celestial objects continue to captivate astronomers and stargazers alike.</p>
+                    <a href="stars-constellations.html" class="explore-btn">Explore More <i class="fas fa-star"></i></a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2023 Cosmo Explorer. All rights reserved. | Journey through the cosmos with us</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('opening-video');
+            const modules = document.querySelectorAll('.module');
+            
+            // Handle video end and transition to main content
+            video.addEventListener('ended', function() {
+                video.classList.add('fade-out');
+                setTimeout(() => {
+                    video.style.display = 'none';
+                    // Show modules with animation
+                    modules.forEach((module, index) => {
+                        setTimeout(() => {
+                            module.classList.add('visible');
+                        }, index * 300);
+                    });
+                }, 1500);
+            });
+            
+            // If video doesn't play automatically (mobile restrictions)
+            setTimeout(() => {
+                if (!video.classList.contains('fade-out')) {
+                    video.classList.add('fade-out');
+                    setTimeout(() => {
+                        video.style.display = 'none';
+                        modules.forEach((module, index) => {
+                            setTimeout(() => {
+                                module.classList.add('visible');
+                            }, index * 300);
+                        });
+                    }, 1500);
+                }
+            }, 6000); // Fallback after 6 seconds
+            
+            // Add click handlers for explore buttons
+            const exploreButtons = document.querySelectorAll('.explore-btn');
+            exploreButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Add any additional functionality here if needed
+                    console.log('Navigating to: ' + this.getAttribute('href'));
+                });
+            });
+            
+            // Add scroll animation for modules
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            modules.forEach(module => {
+                observer.observe(module);
+            });
+            
+            // Add parallax effect to floating elements
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const floatingElements = document.querySelectorAll('.floating-element');
+                
+                floatingElements.forEach((element, index) => {
+                    const rate = scrolled * -0.2 * (index + 1) / 10;
+                    element.style.transform = `translateY(${rate}px)`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
